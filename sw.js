@@ -1,6 +1,6 @@
 // Jogo offline: guarda o jogo no aparelho na primeira visita. Com internet, a página vem sempre da rede (versão mais nova) e a cópia
 // guardada é renovada; sem internet, ou se a rede demorar mais de 4 s, abre a cópia. VERSAO é trocada por tools/site.mjs a cada geração.
-const VERSAO='306961009f57',CACHE='jogo-do-caos-'+VERSAO;
+const VERSAO='812c01a487b9',CACHE='jogo-do-caos-'+VERSAO;
 const ARQUIVOS=['/','/manifest.webmanifest','/apple-touch-icon.png','/icone-192.png','/icone-512.png','/icone-recortavel-512.png','/favicon-48.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQUIVOS.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(L=>Promise.all(L.filter(k=>k.startsWith('jogo-do-caos-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
